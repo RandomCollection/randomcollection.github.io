@@ -14,6 +14,7 @@
   "nav_coding_python": "Python",
   "nav_coding_sas": "SAS",
   "nav_coding_sql": "SQL",
+  "nav_coding_standards": "Standards",
   "nav_coding_vs_code": "VS Code",
   "nav_resource": "Resources",
   "footer": "&copy; 2022-2026. All rights reserved.<br/>Made with <span class='heart'>♥</span> by <a href='mailto:violine.clef@gmail.com'>RandomCollection</a>",
@@ -194,7 +195,10 @@
         "text": "<code class='language-powershell'>ls -l</code>: list in long format showing permissions"
       },
       {
-        "text": "<code class='language-powershell'>ls -l</code>: list in long format including hidden files"
+        "text": "<code class='language-powershell'>ls -la</code>: list in long format including hidden files"
+      },
+      {
+        "text": "<code class='language-powershell'>ls -lrt</code>: list in long format sorted by modification time in reverse order"
       },
       {
         "text": "<code class='language-powershell'>mkdir &lt;directory&gt;</code>: create a new directory &lt;directory&gt;"
@@ -304,6 +308,112 @@
   "coding_sql_housekeeping_title": "Housekeeping",
   "coding_sql_housekeeping_text_1": "Delete temporary tables:",
   "coding_sql_housekeeping_text_2": "Delete table:",
+  "coding_standards_title": "Standards",
+  "coding_standards_text": "This page lists standards across the three dimensions <strong>code</strong>, <strong>formatting</strong>, and <strong>spelling</strong>. It is hence not fully related to coding alone, but also provides useful guidelines when writing documents.",
+  "coding_standards_code_title": "Code",
+  "coding_standards_code_text": {
+    "items": [
+      { "text": "Add \"checkpoints\" where useful, especially with PySpark." },
+      {
+        "text": "Add Google style docstrings. See <a href='https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html' target='_blank' rel='noopener noreferrer'>Example Google Style Python Docstrings</a>."
+      },
+      {
+        "text": "Add type annotations, for example, <code class='language-python'>def func(par_1: str, par_2: int) -> pd.DataFrame:</code> not <code class='language-python'>def func(par_1, par_2):</code>. See <a href='https://docs.python.org/3/library/typing.html' target='_blank' rel='noopener noreferrer'>Support for type hints</a>."
+      },
+      {
+        "text": "Avoid <code class='language-python'>for</code> loops, especially with PySpark and <code class='language-python'>session.read.table()</code>."
+      },
+      {
+        "text": "Avoid any logic in the <code class='language-python'>return</code> statement of functions unless the whole function is a one-liner."
+      },
+      {
+        "text": "Avoid any non-deterministic behaviour, i.e. randomness, by always fully specifying orderings and deduplications. Restrictions such as \"row number equals 1\" do likely deduplicate a data set, but not necessarily in a deterministic way."
+      },
+      {
+        "text": "Avoid frequent renaming of tables and columns and apply a consistent naming convention keeping identical words in the beginning, for example, <code class='language-python'>date_start</code> and <code class='language-python'>date_end</code> not <code class='language-python'>start_date</code> and <code class='language-python'>end_date</code>."
+      },
+      { "text": "Capitalise column names." },
+      {
+        "text": "Define and enforce data dictionaries as soon as possible, including data types and column descriptions."
+      },
+      { "text": "Format code using, for example, ruff." },
+      {
+        "text": "Implement git pre-commit tests, for example, git pre-commit hooks or GitHub Checks."
+      },
+      {
+        "text": "Import as <code class='language-python'>from data import utils</code> and use as <code class='language-python'>utils.import_data()</code> not <code class='language-python'>from data.utils import import_data</code> and <code class='language-python'>import_data()</code>."
+      },
+      {
+        "text": "Include all tables in a <code class='language-python'>main</code> function that are needed for the function to work. Use the actual tables names as input parameter, no aliases. Organise the <code class='language-python'>main</code> function around \"Data import\", \"Main body\", and \"Data export\". The <code class='language-python'>main</code> function should allow for the (re-)creation of the full data set, a subset, for example, a particular snapshot date, or the addition of a subset, for example, a particular snapshot date."
+      },
+      {
+        "text": "Prefer <code class='language-python'>keep</code> over <code class='language-python'>drop</code> columns."
+      },
+      {
+        "text": "Remove all unnecessary ordering, counting, or printing, for example, <code class='language-python'>.count()</code>, <code class='language-python'>.orderBy()</code>, or <code class='language-python'>.sort()</code>, especially with PySpark."
+      },
+      { "text": "Restrict to only necessary columns as early as possible." },
+      { "text": "Sort functions in a module alphabetically." },
+      {
+        "text": "State parameter names explicitly, for example, <code class='language-python'>func(par_1=1, par_2=2)</code> not <code class='language-python'>func(1, 2)</code>."
+      },
+      {
+        "text": "Store indicators as <code class='language-python'>0</code> and <code class='language-python'>1</code> (int) or even better as <code class='language-python'>True</code> and <code class='language-python'>False</code> (boolean) and suffix indicator columns with <code class='language-python'>_IND</code> not <code class='language-python'>_FLAG</code>."
+      }
+    ]
+  },
+  "coding_standards_formatting_title": "Formatting",
+  "coding_standards_formatting_text": {
+    "items": [
+      { "text": "Adjust all figures and tables to have the same style." },
+      {
+        "text": "Capitalise all abbreviations, for example, \"Margin of Conservatism (MOC)\" not \"margin of conservatism (MoC)\". The whole phrase is only used once and immediately abbreviated. After that, only the abbreviation is used. Abbreviations only go in text, not headlines. Abbreviations in footnotes are only allowed if the abbreviation is only used in the footnote. All abbreviations need to be listed in an \"Abbreviations\" section."
+      },
+      {
+        "text": "Capitalise every key word or word longer than four characters in headings. Headings in figures and tables are not capitalised."
+      },
+      { "text": "Check for \"  \" (double spaces)." },
+      {
+        "text": "Paste always without any styles of formatting to a Word dcoument, i.e. use paste option \"Keep Text Only (T)\". Never copy and paste texts or objects with styles."
+      },
+      {
+        "text": "Use \"Oxford\" comma, for example, \"a, b, and c\" not \"a, b and c\"."
+      },
+      {
+        "text": "Use only styles in Word from the \"Home\"/\"Styles\" tab. If necessary, create customised styles."
+      },
+      {
+        "text": "Write \"a/b\" in case of single words. Write \"a b / c d\" in case of multiple words."
+      },
+      { "text": "Write currency values in text as \"EURx million\"." },
+      { "text": "Write dates in text as \"1 January 2026\"." }
+    ]
+  },
+  "coding_standards_spelling_title": "Spelling",
+  "coding_standards_spelling_text": {
+    "items": [
+      { "text": "\" not '." },
+      { "text": "\", for example,\" not \"e.g.\"." },
+      { "text": "\"bin\" not \"bucket\"." },
+      {
+        "text": "\"customer\" not \"borrower\", \"client\", \"counterparty\", \"debtor\", or \"obligor\"."
+      },
+      { "text": "\"data set\" not \"dataset\"." },
+      { "text": "\"does not\" not \"doesn't\"." },
+      { "text": "\"in-scope\" not \"in scope\"." },
+      { "text": "\"life cycle\" not \"life-cycle\"." },
+      { "text": "\"out-of-scope\" not \"out of scope\"." },
+      { "text": "\"Section 1\" not \"section 1\"." },
+      { "text": "\"snapshot date\" not \"date\" or \"snapshot\"." },
+      { "text": "\"third party\" not \"third-party\"." },
+      {
+        "text": "British English not American English, for example, \"s\" not \"z\" and \"ou\" not \"o\"."
+      },
+      {
+        "text": "Check for words like \"general\", \"roughly\", \"most\", \"primarily\", \"by and large\", \"circa\", or \"approximately\" and change to more precise wording."
+      }
+    ]
+  },
   "coding_vs_code_title": "VS Code",
   "coding_vs_code_text": "Below are my preferred keybindings and settings for Visual Studio (VS) Code.",
   "coding_vs_code_keybindings": "keybindings.json",

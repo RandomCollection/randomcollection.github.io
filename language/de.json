@@ -14,6 +14,7 @@
   "nav_coding_python": "Python",
   "nav_coding_sas": "SAS",
   "nav_coding_sql": "SQL",
+  "nav_coding_standards": "Standards",
   "nav_coding_vs_code": "VS Code",
   "nav_resource": "Ressourcen",
   "footer": "&copy; 2022-2026. Alle Rechte vorbehalten.<br/>Erstellt mit <span class='heart'>♥</span> von <a href='mailto:violine.clef@gmail.com'>RandomCollection</a>",
@@ -196,7 +197,10 @@
         "text": "<code class='language-powershell'>ls -l</code>: liste Dateien und Verzeichnisse im Langformat mit Berechtigungen auf"
       },
       {
-        "text": "<code class='language-powershell'>ls -l</code>: liste Dateien und Verzeichnisse im Langformat einschließlich versteckter Dateien auf"
+        "text": "<code class='language-powershell'>ls -la</code>: liste Dateien und Verzeichnisse im Langformat einschließlich versteckter Dateien auf"
+      },
+      {
+        "text": "<code class='language-powershell'>ls -lrt</code>: liste Dateien und Verzeichnisse im Langformat sortiert nach Änderungszeit in umgekehrter Reihenfolge auf"
       },
       {
         "text": "<code class='language-powershell'>mkdir &lt;directory&gt;</code>: erstelle ein neues Verzeichnis &lt;directory&gt;"
@@ -306,6 +310,120 @@
   "coding_sql_housekeeping_title": "Wartung",
   "coding_sql_housekeeping_text_1": "Temporäre Tabellen löschen:",
   "coding_sql_housekeeping_text_2": "Tabelle löschen:",
+  "coding_standards_title": "Standards",
+  "coding_standards_text": "Auf dieser Seite sind Standards zu den drei Bereichen <strong>Code</strong>, <strong>Formatierung</strong> und <strong>Rechtschreibung</strong> aufgeführt. Sie bezieht sich daher nicht ausschließlich auf das Programmieren, sondern bietet auch nützliche Richtlinien für das Verfassen von Dokumenten.",
+  "coding_standards_code_title": "Code",
+  "coding_standards_code_text": {
+    "items": [
+      {
+        "text": "Füge gegebenenfalls \"checkpoints\" hinzu, insbesondere bei PySpark."
+      },
+      {
+        "text": "Füge Docstrings im Google-Stil hinzu. Siehe <a href='https://sphinxcontrib-napoleon.readthedocs.io/en/latest/example_google.html' target='_blank' rel='noopener noreferrer'>Example Google Style Python Docstrings</a>."
+      },
+      {
+        "text": "Füge Typangaben hinzu, zum Beispiel <code class='language-python'>def func(par_1: str, par_2: int) -> pd.DataFrame:</code> nicht <code class='language-python'>def func(par_1, par_2):</code>. Siehe <a href='https://docs.python.org/3/library/typing.html' target='_blank' rel='noopener noreferrer'>Support for type hints</a>."
+      },
+      {
+        "text": "Vermeide <code class='language-python'>for</code>-Schleifen, insbesondere bei PySpark und <code class='language-python'>session.read.table()</code>."
+      },
+      {
+        "text": "Vermeide jegliche Logik in der <code class='language-python'>return</code>-Anweisung von Funktionen, es sei denn, die gesamte Funktion besteht aus einer einzigen Zeile."
+      },
+      {
+        "text": "Vermeide jegliches nicht-deterministische Verhalten, d.h. Zufälligkeiten, indem Sie Reihenfolgen und Deduplizierungen stets vollständig festlegen. Einschränkungen wie \"row number equals 1\" führen zwar wahrscheinlich zu einer Deduplizierung des Datensatzes, jedoch nicht unbedingt auf deterministische Weise."
+      },
+      {
+        "text": "Vermeide häufige Umbenennungen von Tabellen und Spalten und wende eine einheitliche Namenskonvention an, bei der identische Wörter am Anfang beibehalten werden, zum Beispiel <code class='language-python'>date_start</code> und <code class='language-python'>date_end</code> nicht <code class='language-python'>start_date</code> und <code class='language-python'>end_date</code>."
+      },
+      { "text": "Schreibe Spaltennamen groß." },
+      {
+        "text": "Definiere und setze Datenwörterbücher so früh wie möglich durch, einschließlich Datentypen und Spaltenbeschreibungen."
+      },
+      { "text": "Formatiere den Code beispielsweise mit \"ruff\"." },
+      {
+        "text": "Implementiere git Pre-Commit-Tests, zum Beispiel git pre-commit hooks oder GitHub Checks."
+      },
+      {
+        "text": "Importiere als <code class='language-python'>from data import utils</code> und verwende <code class='language-python'>utils.import_data()</code> nicht <code class='language-python'>from data.utils import import_data</code> und <code class='language-python'>import_data()</code>."
+      },
+      {
+        "text": "Beziehe alle Tabellen, die für die Funktion erforderlich sind, in die <code class='language-python'>main</code>-Funktion ein. Verwende die tatsächlichen Tabellennamen als Eingabeparameter, keine Aliase. Gliedere die <code class='language-python'>main</code>-Funktion in die Bereiche \"Data import\", \"Main body\" und \"Data export\". Die <code class='language-python'>main</code>-Funktion sollte die (Neu-)Erstellung des vollständigen Datensatzes, einer Teilmenge (z.B. eines bestimmten Snapshot-Datums) oder das Hinzufügen einer Teilmenge (z.B. eines bestimmten Snapshot-Datums) ermöglichen."
+      },
+      {
+        "text": "Bevorzuge <code class='language-python'>keep</code> statt <code class='language-python'>drop</code> für Spalten."
+      },
+      {
+        "text": "Entferne alle unnötigen Sortier-, Zähl- oder Ausgabebefehle, z.B. <code class='language-python'>.count()</code>, <code class='language-python'>.orderBy()</code> oder <code class='language-python'>.sort()</code>, insbesondere bei PySpark."
+      },
+      {
+        "text": "Beschränke so früh wie möglich auf die unbedingt notwendigen Spalten."
+      },
+      { "text": "Sortiere Funktionen in einem Modul alphabetisch." },
+      {
+        "text": "Gebe Parameternamen explizit an, zum Beispiel <code class='language-python'>func(par_1=1, par_2=2)</code> nicht <code class='language-python'>func(1, 2)</code>."
+      },
+      {
+        "text": "Speichere Indikatoren als <code class='language-python'>0</code> und <code class='language-python'>1</code> (int) oder noch besser als <code class='language-python'>True</code> und <code class='language-python'>False</code> (boolean) und versehe Indikatorspalten mit dem Suffix <code class='language-python'>_IND</code> nicht <code class='language-python'>_FLAG</code>."
+      }
+    ]
+  },
+  "coding_standards_formatting_title": "Formatierung",
+  "coding_standards_formatting_text": {
+    "items": [
+      {
+        "text": "Passe alle Abbildungen und Tabellen so an, dass sie denselben Stil aufweisen."
+      },
+      {
+        "text": "Schreibe alle Abkürzungen groß, zum Beispiel \"Margin of Conservatism (MOC)\" und nicht \"margin of conservatism (MoC)\". Der gesamte Ausdruck wird nur einmal verwendet und sofort abgekürzt. Danach wird nur noch die Abkürzung verwendet. Abkürzungen kommen nur im Fließtext vor, nicht in Überschriften. Abkürzungen in Fußnoten sind nur zulässig, wenn die Abkürzung ausschließlich in der Fußnote verwendet wird. Alle Abkürzungen müssen in einem Abschnitt \"Abkürzungen\" aufgeführt werden."
+      },
+      {
+        "text": "Schreibe jedes Schlüsselwort oder jedes Wort, das länger als vier Zeichen ist, in Überschriften groß. Überschriften in Abbildungen und Tabellen werden nicht großgeschrieben."
+      },
+      { "text": "Prüfe auf \"  \" (doppelte Leerzeichen)." },
+      {
+        "text": "Füge Text immer ohne Formatierungen in ein Word-Dokument ein, d.h. verwende die Einfügeoption \"Nur Text beibehalten (T)\". Kopiere und füge niemals Texte oder Objekte mit Formatierungen ein."
+      },
+      {
+        "text": "Verwende das \"Oxford\"-Komma, zum Beispiel \"a, b, und c\", nicht \"a, b und c\"."
+      },
+      {
+        "text": "Verwende in Word ausschließlich Formatvorlagen aus der Registerkarte \"Startseite\"/\"Formatvorlagen\". Erstelle bei Bedarf benutzerdefinierte Formatvorlagen."
+      },
+      {
+        "text": "Schreibe \"a/b\" bei einzelnen Wörtern. Schreibe \"a b / c d\" bei mehreren Wörtern."
+      },
+      {
+        "text": "Schreibe Währungsbeträge im Text als \"EURx Millionen\"."
+      },
+      { "text": "Schreibe Datumsangaben im Text als \"1. Januar 2026\"." }
+    ]
+  },
+  "coding_standards_spelling_title": "Rechtschreibung",
+  "coding_standards_spelling_text": {
+    "items": [
+      { "text": "\" nicht '." },
+      { "text": "\", for example,\" nicht \"e.g.\"." },
+      { "text": "\"bin\" nicht \"bucket\"." },
+      {
+        "text": "\"customer\" nicht \"borrower\", \"client\", \"counterparty\", \"debtor\", oder \"obligor\"."
+      },
+      { "text": "\"data set\" nicht \"dataset\"." },
+      { "text": "\"does nicht\" nicht \"doesn't\"." },
+      { "text": "\"in-scope\" nicht \"in scope\"." },
+      { "text": "\"life cycle\" nicht \"life-cycle\"." },
+      { "text": "\"out-of-scope\" nicht \"out of scope\"." },
+      { "text": "\"Section 1\" nicht \"section 1\"." },
+      { "text": "\"snapshot date\" nicht \"date\" oder \"snapshot\"." },
+      { "text": "\"third party\" nicht \"third-party\"." },
+      {
+        "text": "British English nicht American English, zum Beispiel \"s\" nicht \"z\" und \"ou\" nicht \"o\"."
+      },
+      {
+        "text": "Achte auf Wörter wie \"general\", \"roughly\", \"most\", \"primarily\", \"by and large\", \"circa\", oder \"approximately\" und formuliere präziser."
+      }
+    ]
+  },
   "coding_vs_code_title": "VS Code",
   "coding_vs_code_text": "Anbei meine bevorzugte Tastaturbelegung und Einstellungen für Visual Studio (VS) Code.",
   "coding_vs_code_keybindings": "keybindings.json",

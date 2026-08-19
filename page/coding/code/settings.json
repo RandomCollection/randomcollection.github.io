@@ -6,41 +6,37 @@
   "editor.guides.bracketPairs": true,
   "editor.minimap.enabled": false,
   "editor.rulers": [79],
+  "editor.stickyScroll.enabled": true,
   "editor.wordWrap": "bounded",
   "explorer.compactFolders": false,
   "files.autoSave": "onFocusChange",
-  // "files.exclude": {
-    //   "**/node_modules": true,
-    //   "**/node_modules/**": true,
-    //   "**/*.log": true
-    // },
   "latex-workshop.formatting.latex": "latexindent",
   "notebook.codeActionsOnSave": {
     "notebook.source.fixAll": "explicit",
-    "notebook.source.organizeImports": "explicit",
+    "notebook.source.organizeImports": "explicit"
   },
   "notebook.formatOnSave.enabled": true,
   "window.title": "${activeEditorMedium}${separator}${rootName}${separator}${profileName}${separator}${activeRepositoryBranchName}",
   "workbench.activityBar.location": "top",
   "workbench.colorTheme": "Dark 2026",
   "[css]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[html]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "prettier.singleAttributePerLine": true,
+    "prettier.singleAttributePerLine": true
   },
   "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
   "[python]": {
     "editor.defaultFormatter": "charliermarsh.ruff",
     "editor.codeActionsOnSave": {
-      "source.fixAll": "explicit",
-      "source.organizeImports": "explicit",
-    },
-  },
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  }
 }
