@@ -65,6 +65,12 @@
   },
   {
     "key": "shift+enter",
-    "command": "workbench.action.terminal.runSelectedText"
+    "command": "notebook.cell.execute",
+    "when": "notebookEditorFocused"
+  },
+  {
+    "key": "shift+enter",
+    "command": "python.execSelectionInTerminal",
+    "when": "editorTextFocus && editorLangId == 'python' && !notebookEditorFocused"
   }
 ]

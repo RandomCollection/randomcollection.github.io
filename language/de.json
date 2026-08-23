@@ -425,9 +425,11 @@
     ]
   },
   "coding_vs_code_title": "VS Code",
-  "coding_vs_code_text": "Anbei meine bevorzugte Tastaturbelegung und Einstellungen für Visual Studio (VS) Code.",
+  "coding_vs_code_text": "Anbei meine bevorzugten Tastaturbelegungen, Einstellungen und Erweiterungen für Visual Studio (VS) Code.",
   "coding_vs_code_keybindings": "keybindings.json",
   "coding_vs_code_settings": "settings.json",
+  "coding_vs_code_extensions_text": "Suche in der Befehlspalette nach <strong>Configure Recommended Extensions (Workspace Folder)</strong>. Dadurch wird im Stammverzeichnis ein Ordner <strong>.vscode</strong> erstellt, der eine Datei <strong>extensions.json</strong> enthält. Einträge können über das Menü <strong>Extensions</strong> und durch einen Rechtsklick auf die Erweiterungen sowie Auswahl von <strong>Add to Workspace Recommendations</strong> zur Datei hinzugefügt werden.",
+  "coding_vs_code_extensions": "extensions.json",
   "resource_title": "Ressourcen",
   "resource_coding": "Programmierung",
   "resource_coding_markdown": "Markdown",

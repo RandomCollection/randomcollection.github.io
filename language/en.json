@@ -415,9 +415,11 @@
     ]
   },
   "coding_vs_code_title": "VS Code",
-  "coding_vs_code_text": "Below are my preferred keybindings and settings for Visual Studio (VS) Code.",
+  "coding_vs_code_text": "Below are my preferred keybindings, settings, and extensions for Visual Studio (VS) Code.",
   "coding_vs_code_keybindings": "keybindings.json",
   "coding_vs_code_settings": "settings.json",
+  "coding_vs_code_extensions_text": "In the command palette search for <strong>Configure Recommended Extensions (Workspace Folder)</strong>. This will create a <strong>.vscode</strong> folder at root including a <strong>extensions.json</strong> file. Items can be added to the file via the <strong>Extensions</strong> menu and a right-click on the extensions on <strong>Add to Workspace Recommendations</strong>.",
+  "coding_vs_code_extensions": "extensions.json",
   "resource_title": "Resources",
   "resource_coding": "Coding",
   "resource_coding_markdown": "Markdown",

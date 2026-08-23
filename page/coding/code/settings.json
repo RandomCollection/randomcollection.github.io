@@ -8,6 +8,7 @@
   "editor.rulers": [79],
   "editor.stickyScroll.enabled": true,
   "editor.wordWrap": "bounded",
+  "explorer.autoReveal": false,
   "explorer.compactFolders": false,
   "files.autoSave": "onFocusChange",
   "latex-workshop.formatting.latex": "latexindent",
@@ -16,6 +17,11 @@
     "notebook.source.organizeImports": "explicit"
   },
   "notebook.formatOnSave.enabled": true,
+  "python.terminal.launchArgs": [
+    "-m",
+    "IPython",
+    "--no-autoindent"
+  ],
   "window.title": "${activeEditorMedium}${separator}${rootName}${separator}${profileName}${separator}${activeRepositoryBranchName}",
   "workbench.activityBar.location": "top",
   "workbench.colorTheme": "Dark 2026",
