@@ -1,76 +1,76 @@
 [
-  {
-    "key": "alt+left",
-    "command": "workbench.action.previousEditor"
-  },
-  {
-    "key": "alt+right",
-    "command": "workbench.action.nextEditor"
-  },
-  {
-    "key": "ctrl+e",
-    "command": "workbench.action.toggleSidebarVisibility"
-  },
-  {
-    "key": "ctrl+b",
-    "command": "-workbench.action.toggleSidebarVisibility"
-  },
-  {
-    "key": "ctrl+b",
-    "command": "editor.action.insertSnippet",
-    "when": "editorTextFocus && editorLangId == 'latex'",
-    "args": {
-      "snippet": "\\\\textbf{${TM_SELECTED_TEXT:$0}}"
-    }
-  },
-  {
-    "key": "ctrl+d",
-    "command": "editor.action.copyLinesDownAction"
-  },
-  {
-    "key": "ctrl+numpad_divide",
-    "command": "editor.action.commentLine"
-  },
-  {
-    "key": "ctrl+shift+down",
-    "command": "editor.action.insertCursorBelow"
-  },
-  {
-    "key": "ctrl+shift+l",
-    "command": "editor.action.transformToLowercase"
-  },
-  {
-    "key": "ctrl+shift+u",
-    "command": "editor.action.transformToUppercase"
-  },
-  {
-    "key": "ctrl+shift+up",
-    "command": "editor.action.insertCursorAbove"
-  },
-  {
-    "key": "ctrl+1",
-    "command": "workbench.action.navigateBack"
-  },
-  {
-    "key": "ctrl+2",
-    "command": "workbench.action.navigateForward"
-  },
-  {
-    "key": "shift+alt+down",
-    "command": "editor.action.moveLinesDownAction"
-  },
-  {
-    "key": "shift+alt+up",
-    "command": "editor.action.moveLinesUpAction"
-  },
-  {
-    "key": "shift+enter",
-    "command": "notebook.cell.execute",
-    "when": "notebookEditorFocused"
-  },
-  {
-    "key": "shift+enter",
-    "command": "python.execSelectionInTerminal",
-    "when": "editorTextFocus && editorLangId == 'python' && !notebookEditorFocused"
-  }
+	{
+		"key": "alt+left",
+		"command": "workbench.action.previousEditor"
+	},
+	{
+		"key": "alt+right",
+		"command": "workbench.action.nextEditor"
+	},
+	{
+		"key": "ctrl+e",
+		"command": "workbench.action.toggleSidebarVisibility"
+	},
+	{
+		"key": "ctrl+b",
+		"command": "-workbench.action.toggleSidebarVisibility"
+	},
+	{
+		"key": "ctrl+b",
+		"command": "editor.action.insertSnippet",
+		"when": "editorTextFocus && editorLangId == 'latex'",
+		"args": {
+			"snippet": "\\\\textbf{${TM_SELECTED_TEXT:$0}}"
+		}
+	},
+	{
+		"key": "ctrl+d",
+		"command": "editor.action.copyLinesDownAction"
+	},
+	{
+		"key": "ctrl+numpad_divide",
+		"command": "editor.action.commentLine"
+	},
+	{
+		"key": "ctrl+shift+down",
+		"command": "editor.action.insertCursorBelow"
+	},
+	{
+		"key": "ctrl+shift+l",
+		"command": "editor.action.transformToLowercase"
+	},
+	{
+		"key": "ctrl+shift+u",
+		"command": "editor.action.transformToUppercase"
+	},
+	{
+		"key": "ctrl+shift+up",
+		"command": "editor.action.insertCursorAbove"
+	},
+	{
+		"key": "ctrl+1",
+		"command": "workbench.action.navigateBack"
+	},
+	{
+		"key": "ctrl+2",
+		"command": "workbench.action.navigateForward"
+	},
+	{
+		"key": "shift+alt+down",
+		"command": "editor.action.moveLinesDownAction"
+	},
+	{
+		"key": "shift+alt+up",
+		"command": "editor.action.moveLinesUpAction"
+	},
+	{
+		"key": "shift+enter",
+		"command": "notebook.cell.execute",
+		"when": "notebookEditorFocused"
+	},
+	{
+		"key": "shift+enter",
+		"command": "python.execSelectionInTerminal",
+		"when": "editorTextFocus && editorLangId == 'python' && !notebookEditorFocused"
+	}
 ]

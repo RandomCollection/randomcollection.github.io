@@ -1,48 +1,49 @@
 {
-  "editor.bracketPairColorization.enabled": true,
-  "editor.bracketPairColorization.independentColorPoolPerBracketType": true,
-  "editor.cursorSmoothCaretAnimation": "on",
-  "editor.formatOnSave": true,
-  "editor.guides.bracketPairs": true,
-  "editor.minimap.enabled": false,
-  "editor.rulers": [79],
-  "editor.stickyScroll.enabled": true,
-  "editor.wordWrap": "bounded",
-  "explorer.autoReveal": false,
-  "explorer.compactFolders": false,
-  "files.autoSave": "onFocusChange",
-  "latex-workshop.formatting.latex": "latexindent",
-  "notebook.codeActionsOnSave": {
-    "notebook.source.fixAll": "explicit",
-    "notebook.source.organizeImports": "explicit"
-  },
-  "notebook.formatOnSave.enabled": true,
-  "python.terminal.launchArgs": [
-    "-m",
-    "IPython",
-    "--no-autoindent"
-  ],
-  "window.title": "${activeEditorMedium}${separator}${rootName}${separator}${profileName}${separator}${activeRepositoryBranchName}",
-  "workbench.activityBar.location": "top",
-  "workbench.colorTheme": "Dark 2026",
-  "[css]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[html]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode",
-    "prettier.singleAttributePerLine": true
-  },
-  "[javascript]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[json]": {
-    "editor.defaultFormatter": "esbenp.prettier-vscode"
-  },
-  "[python]": {
-    "editor.defaultFormatter": "charliermarsh.ruff",
-    "editor.codeActionsOnSave": {
-      "source.fixAll.ruff": "explicit",
-      "source.organizeImports.ruff": "explicit"
-    }
-  }
+	"editor.bracketPairColorization.enabled": true,
+	"editor.bracketPairColorization.independentColorPoolPerBracketType": true,
+	"editor.cursorSmoothCaretAnimation": "on",
+	"editor.formatOnSave": true,
+	"editor.guides.bracketPairs": true,
+	"editor.minimap.enabled": false,
+	"editor.rulers": [79],
+	"editor.stickyScroll.enabled": true,
+	"editor.wordWrap": "bounded",
+	"explorer.autoReveal": false,
+	"explorer.compactFolders": false,
+	"files.autoSave": "onFocusChange",
+	"latex-workshop.formatting.latex": "latexindent",
+	"notebook.codeActionsOnSave": {
+		"notebook.source.fixAll": "explicit",
+		"notebook.source.organizeImports": "explicit"
+	},
+	"notebook.formatOnSave.enabled": true,
+	"python.terminal.launchArgs": [
+		"-m",
+		"IPython",
+		"--no-autoindent"
+	],
+	"window.menuBarVisibility": "classic",
+	"window.title": "${activeEditorMedium}${separator}${rootName}${separator}${profileName}${separator}${activeRepositoryBranchName}",
+	"workbench.activityBar.location": "top",
+	"workbench.colorTheme": "Dark 2026",
+	"[css]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[html]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"prettier.singleAttributePerLine": true
+	},
+	"[javascript]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[json]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"[python]": {
+		"editor.defaultFormatter": "charliermarsh.ruff",
+		"editor.codeActionsOnSave": {
+			"source.fixAll.ruff": "explicit",
+			"source.organizeImports.ruff": "explicit"
+		}
+	}
 }
