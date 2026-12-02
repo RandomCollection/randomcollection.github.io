@@ -15,6 +15,7 @@
 		"ms-toolsai.vscode-jupyter-cell-tags",
 		"ms-toolsai.vscode-jupyter-slideshow",
 		"ms-vscode.live-server",
+		"pkief.material-icon-theme",
 		"sidthesloth.html5-boilerplate"
 	]
 }

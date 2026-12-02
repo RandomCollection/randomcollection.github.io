@@ -26,6 +26,7 @@
 	"window.title": "${activeEditorMedium}${separator}${rootName}${separator}${profileName}${separator}${activeRepositoryBranchName}",
 	"workbench.activityBar.location": "top",
 	"workbench.colorTheme": "Dark 2026",
+	"workbench.iconTheme": "material-icon-theme",
 	"[css]": {
 		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	},
