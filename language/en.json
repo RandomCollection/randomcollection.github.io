@@ -59,10 +59,7 @@
   "coding_git_code": {
     "items": [
       {
-        "text": "<code class='language-git'>git add &lt;file&gt;</code>: add &lt;file&gt; to the staging area"
-      },
-      {
-        "text": "<code class='language-git'>git add .</code>: add all files to the staging area"
+        "text": "<code class='language-git'>git add &lt;file&gt;</code>: add &lt;file&gt; to the staging area, use '.' for all files in the current directory"
       },
       {
         "text": "<code class='language-git'>git add -all</code>: add all changes to the staging area including, for example, the deletion of files"
@@ -86,22 +83,13 @@
         "text": "<code class='language-git'>git branch -r</code>: show remote branches"
       },
       {
-        "text": "<code class='language-git'>git checkout &lt;branch&gt;</code>: switch to branch &lt;branch&gt;"
-      },
-      {
-        "text": "<code class='language-git'>git checkout &lt;file&gt;</code>: undo changes to the unstaged file &lt;file&gt;, i.e. pull the file &lt;file&gt; back to the staging area"
-      },
-      {
-        "text": "<code class='language-git'>git checkout .</code>: undo changes to all unstaged files"
-      },
-      {
-        "text": "<code class='language-git'>git checkout -b &lt;branch&gt;</code>: create a new branch &lt;branch&gt;"
+        "text": "<code class='language-git'>git checkout</code>: switch to an existing branch &lt;branch&gt;, deprecated, use 'switch'"
       },
       {
         "text": "<code class='language-git'>git clone &lt;name_of_GitHub_repository&gt;.git</code>: clone repository to the local machine"
       },
       {
-        "text": "<code class='language-git'>git commit -m '&lt;message&gt;'</code>: commit changes with message '&lt;message&gt;'"
+        "text": "<code class='language-git'>git commit -m '&lt;message&gt;'</code>: commit changes with message '&lt;message&gt;, use '--amend' to amend unpushed commits'"
       },
       {
         "text": "<code class='language-git'>git config --global user.email 'johndoe@google.com'</code>: set user mail"
@@ -110,10 +98,10 @@
         "text": "<code class='language-git'>git config --global user.name 'John Doe'</code>: set user name"
       },
       {
-        "text": "<code class='language-git'>git init</code>: initialise Git (creates a hidden '.git' file)"
+        "text": "<code class='language-git'>git init</code>: initialise Git, creates a hidden '.git' file"
       },
       {
-        "text": "<code class='language-git'>git log</code>: show the log (enter 'q' to quit)"
+        "text": "<code class='language-git'>git log</code>: show the log, enter 'q' to quit"
       },
       {
         "text": "<code class='language-git'>git merge &lt;branch&gt;</code>: merge current branch with branch &lt;branch&gt;"
@@ -128,16 +116,55 @@
         "text": "<code class='language-git'>git mv &lt;name_old&gt; &lt;name_new&gt;</code>: rename folder &lt;name_old&gt; from &lt;name_old&gt; to &lt;name_new&gt;"
       },
       {
+        "text": "<code class='language-git'>git reflog</code>: show the history of where the local references, especially 'HEAD' and branch pointers have been"
+      },
+      {
+        "text": "<code class='language-git'>git reset HEAD~1</code>: undo latest unpushed commit and keep changes unstaged, use '--soft' to keep changes staged or '--hard' to discard changes"
+      },
+      {
+        "text": "<code class='language-git'>git restore &lt;file&gt;</code>: undo changes to the unstaged file &lt;file&gt;, use '.' for all files in the current directory"
+      },
+      {
+        "text": "<code class='language-git'>git restore --staged &lt;file&gt;</code>: unstage file &lt;file&gt;, use '.' for all files in the current directory"
+      },
+      {
+        "text": "<code class='language-git'>git revert &lt;commit&gt;</code>: create a new commit that reverses an old commit &lt;commit&gt; for both unpushed and pushed"
+      },
+      {
         "text": "<code class='language-git'>git rm -r &lt;folder&gt;</code>: delete folder &lt;folder&gt;"
       },
       {
-        "text": "<code class='language-git'>git stash</code>: temporarily save files, for example, to move from one branch to another"
+        "text": "<code class='language-git'>git stash</code>: save changes temporarily, for example, to move from one branch to another"
+      },
+      {
+        "text": "<code class='language-git'>git stash pop</code>: reopen, i.e. reapply temporarily saved changes"
       },
       {
         "text": "<code class='language-git'>git status</code>: show the status"
       },
       {
+        "text": "<code class='language-git'>git switch &lt;branch&gt;</code>: switch to an existing branch &lt;branch&gt;"
+      },
+      {
+        "text": "<code class='language-git'>git switch -c &lt;branch&gt;</code>: create a new branch &lt;branch&gt; and switch to it"
+      },
+      {
         "text": "<code class='language-git'>git --version</code>: show the Git version"
+      }
+    ]
+  },
+  "coding_git_github_title": ".github",
+  "coding_git_github_text": "The <strong>.github</strong> folder is used to place GitHub related things inside it. For example:",
+  "coding_git_github_list": {
+    "items": [
+      {
+        "text": "<strong>CODE_OF_CONDUCT.md:</strong> Defines expected behaviour and standards for people contributing to the project."
+      },
+      {
+        "text": "<strong>CONTRIBUTING.md:</strong> Explains how people should contribute to the project."
+      },
+      {
+        "text": "<strong>PULL_REQUEST_TEMPLATE.md:</strong> Provides a standard structure for creating Pull Requests (PRs), see <a href='https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository' target='_blank' rel='noopener noreferrer'>Creating a pull request template for your repository</a>. An example template can be found below."
       }
     ]
   },
@@ -161,7 +188,13 @@
   "coding_linux_code": {
     "items": [
       {
-        "text": "<code class='language-powershell'>cd &lt;directory&gt;</code>: change the current directory to &lt;directory&gt;"
+        "text": "<code class='language-powershell'>ARROW UP/DOWN</code>: navigate to previous/following command"
+      },
+      {
+        "text": "<code class='language-powershell'>cal 2026</code>: show calendar for 2026"
+      },
+      {
+        "text": "<code class='language-powershell'>cd &lt;directory&gt;</code>: change current directory to &lt;directory&gt;"
       },
       {
         "text": "<code class='language-powershell'>cd ~</code>: change to home directory"
@@ -173,53 +206,57 @@
         "text": "<code class='language-powershell'>cd ..</code>: change to parent directory"
       },
       {
-        "text": "<code class='language-powershell'>clear</code>: clear the terminal screen"
+        "text": "<code class='language-powershell'>clear</code>: clear screen"
       },
       {
         "text": "<code class='language-powershell'>cp &lt;from&gt; &lt;to&gt;</code>: copy files or directories from &lt;from&gt; to &lt;to&gt;"
       },
       {
+        "text": "<code class='language-powershell'>CTRL + C</code>: stop any execution"
+      },
+      {
+        "text": "<code class='language-powershell'>CTRL + L</code>: clear screen"
+      },
+      {
+        "text": "<code class='language-powershell'>CTRL + R</code>: search earlier commands, press ENTER to run"
+      },
+      {
         "text": "<code class='language-powershell'>echo '&lt;text&gt;'</code>: display &lt;text&gt;"
       },
       {
-        "text": "<code class='language-powershell'>head &lt;file&gt;</code>: display the first few lines of &lt;file&gt;"
+        "text": "<code class='language-powershell'>head &lt;file&gt;</code>: display first few lines of &lt;file&gt;"
       },
       {
-        "text": "<code class='language-powershell'>kill &lt;id&gt;</code>: terminate a process by its ID &lt;id&gt;"
+        "text": "<code class='language-powershell'>kill &lt;id&gt;</code>: terminate process by its ID &lt;id&gt;"
       },
       {
-        "text": "<code class='language-powershell'>ls</code>: list files and directories"
-      },
-      { "text": "<code class='language-powershell'>ls -a</code>: list all" },
-      {
-        "text": "<code class='language-powershell'>ls -l</code>: list in long format showing permissions"
+        "text": "<code class='language-powershell'>ls</code>: list files and directories, option '-a' for all, '-h' for human readable, '-l' for long listing format, and '-r' for reverse order while sorting"
       },
       {
-        "text": "<code class='language-powershell'>ls -la</code>: list in long format including hidden files"
-      },
-      {
-        "text": "<code class='language-powershell'>ls -lrt</code>: list in long format sorted by modification time in reverse order"
-      },
-      {
-        "text": "<code class='language-powershell'>mkdir &lt;directory&gt;</code>: create a new directory &lt;directory&gt;"
+        "text": "<code class='language-powershell'>mkdir &lt;directory&gt;</code>: create new directory &lt;directory&gt;"
       },
       {
         "text": "<code class='language-powershell'>mv &lt;from&gt; &lt;to&gt;</code>: move or rename files and directories from &lt;from&gt; to &lt;to&gt;"
       },
       {
-        "text": "<code class='language-powershell'>ps</code>: display the list of running processes"
+        "text": "<code class='language-powershell'>ps</code>: display list of running processes"
       },
       {
-        "text": "<code class='language-powershell'>pwd</code>: display the current directory path"
+        "text": "<code class='language-powershell'>pwd</code>: display current directory path"
       },
       {
-        "text": "<code class='language-powershell'>rm &lt;file/directory&gt;</code>: remove file &lt;file&gt; or directory &lt;directory&gt;"
+        "text": "<code class='language-powershell'>q</code>: exit view"
       },
       {
-        "text": "<code class='language-powershell'>rm -r &lt;file/directory&gt;</code>: recursively remove file &lt;file&gt; or directory &lt;directory&gt;"
+        "text": "<code class='language-powershell'>rm &lt;file/directory&gt;</code>: remove file &lt;file&gt; or directory &lt;directory&gt;, option '-r' for recursion"
+      },
+      {
+        "text": "<code class='language-powershell'>TAB</code>: complete name, press twice to show options"
       }
     ]
   },
+  "coding_linux_bash_title": ".bashrc",
+  "coding_linux_bash_text": "A <strong>.bashrc</strong> file can be used to adjust the way a terminal looks and behaves. Create the file in the directory that is returned by the command <code class='language-powershell'>echo $HOME</code>. This example is specific to the <strong>Git Bash</strong>. See also <a href='https://ohmyposh.dev/' target='_blank' rel='noopener noreferrer'>Oh My Posh</a>.",
   "coding_python_title": "Python Cheatsheet",
   "coding_sas_title": "SAS",
   "coding_sas_text": "The <strong>Statistical Analysis System (SAS)</strong> is a statistical software suite developed by the SAS Institute.",
@@ -333,9 +370,11 @@
         "text": "Avoid frequent renaming of tables and columns and apply a consistent naming convention keeping identical words in the beginning, for example, <code class='language-python'>date_start</code> and <code class='language-python'>date_end</code> not <code class='language-python'>start_date</code> and <code class='language-python'>end_date</code>."
       },
       { "text": "Capitalise column names." },
+      { "text": "Deduplicate keys before joins." },
       {
         "text": "Define and enforce data dictionaries as soon as possible, including data types and column descriptions."
       },
+      { "text": "Filter as early as possible." },
       { "text": "Format code using, for example, ruff." },
       {
         "text": "Implement git pre-commit tests, for example, git pre-commit hooks or GitHub Checks."
@@ -374,19 +413,25 @@
       },
       { "text": "Check for \"  \" (double spaces)." },
       {
-        "text": "Paste always without any styles of formatting to a Word dcoument, i.e. use paste option \"Keep Text Only (T)\". Never copy and paste texts or objects with styles."
-      },
-      {
         "text": "Use \"Oxford\" comma, for example, \"a, b, and c\" not \"a, b and c\"."
-      },
-      {
-        "text": "Use only styles in Word from the \"Home\"/\"Styles\" tab. If necessary, create customised styles."
       },
       {
         "text": "Write \"a/b\" in case of single words. Write \"a b / c d\" in case of multiple words."
       },
       { "text": "Write currency values in text as \"EURx million\"." },
-      { "text": "Write dates in text as \"1 January 2026\"." }
+      { "text": "Write dates in text as \"1 January 2026\"." },
+      {
+        "text": "Word: Paste always without any styles of formatting to a Word dcoument, i.e. use paste option <strong>Keep Text Only (T)</strong>. Never copy and paste texts or objects with styles."
+      },
+      {
+        "text": "Word: Paste text: CTRL + C (copy) and CTRL + V (paste) from another document will bring that document's styles with it, which will cause additional unwanted styles that may affect existing styles. Always use paste special."
+      },
+      {
+        "text": "Word: Paste table: If a table is copied from another document, the styles associated with that table will be transferred to the new document. In the old document, delete the table style via <strong>Table Design</strong> &rarr; <strong>Table Styles</strong> &rarr; <strong>Clear</strong> before copying and pasting the table into the new document. After copying, select the table style that should be applied to the table in the new document."
+      },
+      {
+        "text": "Word: Use only styles in Word from the <strong>Home</strong> &rarr; <strong>Styles</strong> tab. If necessary, create customised styles."
+      }
     ]
   },
   "coding_standards_spelling_title": "Spelling",

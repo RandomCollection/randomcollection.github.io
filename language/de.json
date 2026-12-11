@@ -59,13 +59,10 @@
   "coding_git_code": {
     "items": [
       {
-        "text": "<code class='language-git'>git add &lt;file&gt;</code>: &lt;file&gt; in den Staging-Bereich aufnehmen"
+        "text": "<code class='language-git'>git add &lt;file&gt;</code>: &lt;file&gt; in den Bereitstellungsbereich aufnehmen, benutze '.' für alle Dateien im aktuellen Verzeichnis"
       },
       {
-        "text": "<code class='language-git'>git add .</code>: alle Dateien in den Staging-Bereich aufnehmen"
-      },
-      {
-        "text": "<code class='language-git'>git add -all</code>: alle Änderungen in den Staging-Bereich aufnehmen, einschließlich beispielsweise des Löschens von Dateien"
+        "text": "<code class='language-git'>git add -all</code>: alle Änderungen in den Bereitstellungsbereich aufnehmen, einschließlich beispielsweise des Löschens von Dateien"
       },
       {
         "text": "<code class='language-git'>git branch</code>: lokale Zweige anzeigen"
@@ -86,22 +83,13 @@
         "text": "<code class='language-git'>git branch -r</code>: Remote-Zweige anzeigen"
       },
       {
-        "text": "<code class='language-git'>git checkout &lt;branch&gt;</code>: zum Zweig &lt;branch&gt; wechseln"
-      },
-      {
-        "text": "<code class='language-git'>git checkout &lt;file&gt;</code>: Änderungen an der nicht in den Staging-Bereich aufgenommenen Datei &lt;file&gt; rückgängig machen, d.h. die Datei &lt;file&gt; zurück in den Staging-Bereich holen"
-      },
-      {
-        "text": "<code class='language-git'>git checkout .</code>: Änderungen an allen nicht in den Staging-Bereich aufgenommenen Dateien rückgängig machen"
-      },
-      {
-        "text": "<code class='language-git'>git checkout -b &lt;branch&gt;</code>: einen neuen Zweig &lt;branch&gt; erstellen"
+        "text": "<code class='language-git'>git checkout &lt;branch&gt;</code>: zu einem bestehenden Zweig &lt;branch&gt; wechseln, veraltet, benutze 'switch'"
       },
       {
         "text": "<code class='language-git'>git clone &lt;name_of_GitHub_repository&gt;.git</code>: Verzeichnis auf den lokalen Rechner klonen"
       },
       {
-        "text": "<code class='language-git'>git commit -m '&lt;message&gt;'</code>: Änderungen mit der Meldung '&lt;message&gt;' festschreiben"
+        "text": "<code class='language-git'>git commit -m '&lt;message&gt;'</code>: Änderungen mit der Meldung '&lt;message&gt;' festschreiben, benutze '--amend', um die Änderungen zu modifizieren"
       },
       {
         "text": "<code class='language-git'>git config --global user.email 'johndoe@google.com'</code>: Benutzer-E-Mail festlegen"
@@ -110,10 +98,10 @@
         "text": "<code class='language-git'>git config --global user.name 'John Doe'</code>: Benutzernamen festlegen"
       },
       {
-        "text": "<code class='language-git'>git init</code>: Git initialisieren (erstellt eine versteckte '.git'-Datei)"
+        "text": "<code class='language-git'>git init</code>: Git initialisieren, erstellt eine versteckte '.git'-Datei"
       },
       {
-        "text": "<code class='language-git'>git log</code>: Protokoll anzeigen (zum Beenden 'q' eingeben)"
+        "text": "<code class='language-git'>git log</code>: Protokoll anzeigen, zum Beenden 'q' eingeben"
       },
       {
         "text": "<code class='language-git'>git merge &lt;branch&gt;</code>: aktuellen Zweig mit Zweig &lt;branch&gt; zusammenführen"
@@ -128,16 +116,55 @@
         "text": "<code class='language-git'>git mv &lt;name_old&gt; &lt;name_new&gt;</code>: Ordner &lt;name_old&gt; von &lt;name_old&gt; in &lt;name_new&gt; umbenennen"
       },
       {
+        "text": "<code class='language-git'>git reflog</code>: den Verlauf anzeigen, wo sich die lokalen Referenzen, insbesondere 'HEAD' und Zweig-Zeiger, befunden haben"
+      },
+      {
+        "text": "<code class='language-git'>git reset HEAD~1</code>: die letzte noch nicht übertragene Änderung rückgängig machen und die bereitgestellten Änderungen nicht mehr vormerken, benutze '--soft', um die bereitgestellten Änderungen zu behalten oder '--hard', um die Änderungen zu verwerfen"
+      },
+      {
+        "text": "<code class='language-git'>git restore &lt;file&gt;</code>: Änderungen an der nicht bereitgestellten Datei &lt;file&gt; rückgängig machen, benutze '.' für alle Dateien im aktuellen Verzeichnis"
+      },
+      {
+        "text": "<code class='language-git'>git restore --staged &lt;file&gt;</code>: Datei &lt;file&gt; aus dem Bereitstellungsbereich entfernen, benutze '.' für alle Dateien im aktuellen Verzeichnis"
+      },
+      {
+        "text": "<code class='language-git'>git revert &lt;commit&gt;</code>: eine neue Änderung festschreiben, die eine alte Änderung &lt;commit&gt; rückgängig macht, sowohl für noch nicht übertragende als auch für bereits übertragene Änderungen"
+      },
+      {
         "text": "<code class='language-git'>git rm -r &lt;folder&gt;</code>: Ordner &lt;folder&gt; löschen"
       },
       {
-        "text": "<code class='language-git'>git stash</code>: Dateien vorübergehend speichern, z.B. um von einem Zweig in einen anderen zu wechseln"
+        "text": "<code class='language-git'>git stash</code>: Änderungen zwischenspeichern, z.B. um von einem Zweig in einen anderen zu wechseln"
+      },
+      {
+        "text": "<code class='language-git'>git stash pop</code>: zuvor zwischengespeicherte Änderungen erneut anwenden"
       },
       {
         "text": "<code class='language-git'>git status</code>: Status anzeigen"
       },
       {
+        "text": "<code class='language-git'>git switch &lt;branch&gt;</code>: zu einem bestehenden Zweig &lt;branch&gt; wechseln"
+      },
+      {
+        "text": "<code class='language-git'>git switch -c &lt;branch&gt;</code>: einen neuen Zweig &lt;branch&gt; erstellen und zu diesem wechseln"
+      },
+      {
         "text": "<code class='language-git'>git --version</code>: Git-Version anzeigen"
+      }
+    ]
+  },
+  "coding_git_github_title": ".github",
+  "coding_git_github_text": "Der Ordner <strong>.github</strong> wird verwendet, um GitHub-bezogene Dateien und Inhalte darin abzulegen. Zum Beispiel:",
+  "coding_git_github_list": {
+    "items": [
+      {
+        "text": "<strong>CODE_OF_CONDUCT.md:</strong> Legt die erwarteten Verhaltensweisen und Standards für Personen fest, die zum Projekt beitragen."
+      },
+      {
+        "text": "<strong>CONTRIBUTING.md:</strong> Erklärt, wie Personen zum Projekt beitragen sollen."
+      },
+      {
+        "text": "<strong>PULL_REQUEST_TEMPLATE.md:</strong> Stellt eine einheitliche Struktur zum Erstellen von Pull Requests (PRs) bereit. Siehe <a href='https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository' target='_blank' rel='noopener noreferrer'>Creating a pull request template for your repository</a>. Eine Beispielvorlage ist weiter unten."
       }
     ]
   },
@@ -161,6 +188,12 @@
   "coding_linux_code": {
     "items": [
       {
+        "text": "<code class='language-powershell'>ARROW UP/DOWN</code>: navigiere zu vorherigem/nachfolgendem Befehl"
+      },
+      {
+        "text": "<code class='language-powershell'>cal 2026</code>: zeige Kalendar für 2026"
+      },
+      {
         "text": "<code class='language-powershell'>cd &lt;directory&gt;</code>: wechsle in das aktuelle Verzeichnis &lt;directory&gt;"
       },
       {
@@ -179,6 +212,15 @@
         "text": "<code class='language-powershell'>cp &lt;from&gt; &lt;to&gt;</code>: kopiere Dateien oder Verzeichnisse von &lt;from&gt; nach &lt;to&gt;"
       },
       {
+        "text": "<code class='language-powershell'>CTRL + C</code>: beende die Ausführung"
+      },
+      {
+        "text": "<code class='language-powershell'>CTRL + L</code>: leere den Bildschirm"
+      },
+      {
+        "text": "<code class='language-powershell'>CTRL + R</code>: durchsuche vorherige Befehle, drücke ENTER, um zu starten"
+      },
+      {
         "text": "<code class='language-powershell'>echo '&lt;text&gt;'</code>: zeige den Text &lt;text&gt;"
       },
       {
@@ -188,19 +230,7 @@
         "text": "<code class='language-powershell'>kill &lt;id&gt;</code>: beende den Prozess mit ID &lt;id&gt;"
       },
       {
-        "text": "<code class='language-powershell'>ls</code>: liste Dateien und Verzeichnisse auf"
-      },
-      {
-        "text": "<code class='language-powershell'>ls -a</code>: liste alles auf"
-      },
-      {
-        "text": "<code class='language-powershell'>ls -l</code>: liste Dateien und Verzeichnisse im Langformat mit Berechtigungen auf"
-      },
-      {
-        "text": "<code class='language-powershell'>ls -la</code>: liste Dateien und Verzeichnisse im Langformat einschließlich versteckter Dateien auf"
-      },
-      {
-        "text": "<code class='language-powershell'>ls -lrt</code>: liste Dateien und Verzeichnisse im Langformat sortiert nach Änderungszeit in umgekehrter Reihenfolge auf"
+        "text": "<code class='language-powershell'>ls</code>: liste Dateien und Verzeichnisse auf, Option '-a' für alle Dateien, '-h' für eine menschenlesbare Ausgabe, '-l' für das Langformat der Dateiliste und '-r' für eine umgekehrte Sortierreihenfolge"
       },
       {
         "text": "<code class='language-powershell'>mkdir &lt;directory&gt;</code>: erstelle ein neues Verzeichnis &lt;directory&gt;"
@@ -215,13 +245,18 @@
         "text": "<code class='language-powershell'>pwd</code>: zeige den aktuellen Verzeichnispfad an"
       },
       {
-        "text": "<code class='language-powershell'>rm &lt;file/directory&gt;</code>: lösche Datei &lt;Datei&gt; oder Verzeichnis &lt;Verzeichnis&gt;"
+        "text": "<code class='language-powershell'>q</code>: verlasse die Ansicht"
       },
       {
-        "text": "<code class='language-powershell'>rm -r &lt;file/directory&gt;</code>: lösche Datei &lt;Datei&gt; oder Verzeichnis &lt;Verzeichnis&gt; rekursiv"
+        "text": "<code class='language-powershell'>rm &lt;file/directory&gt;</code>: lösche Datei &lt;Datei&gt; oder Verzeichnis &lt;Verzeichnis&gt;, Option '-r' für Rekursion"
+      },
+      {
+        "text": "<code class='language-powershell'>TAB</code>: vervollständige Name, zweimal drücken, um Optionen anzuzeigen"
       }
     ]
   },
+  "coding_linux_bash_title": ".bashrc",
+  "coding_linux_bash_text": "Eine <strong>.bashrc</strong>-Datei kann verwendet werden, um das Erscheinungsbild und Verhalten eines Terminals anzupassen. Erstelle die Datei in dem Verzeichnis, das durch den Befehl <code class='language-powershell'>echo $HOME</code> ausgegeben wird. Dieses Beispiel bezieht sich speziell auf <strong>Git Bash</strong>. Siehe auch <a href='https://ohmyposh.dev/' target='_blank' rel='noopener noreferrer'>Oh My Posh</a>.",
   "coding_python_title": "Python Spickzettel",
   "coding_sas_title": "SAS",
   "coding_sas_text": "Das <strong>Statistical Analysis System (SAS)</strong> ist eine vom SAS Institute entwickelte Statistik-Software-Suite.",
@@ -337,9 +372,11 @@
         "text": "Vermeide häufige Umbenennungen von Tabellen und Spalten und wende eine einheitliche Namenskonvention an, bei der identische Wörter am Anfang beibehalten werden, zum Beispiel <code class='language-python'>date_start</code> und <code class='language-python'>date_end</code> nicht <code class='language-python'>start_date</code> und <code class='language-python'>end_date</code>."
       },
       { "text": "Schreibe Spaltennamen groß." },
+      { "text": "Dedupliziere die Schlüssel vor den Verknüpfungen." },
       {
         "text": "Definiere und setze Datenwörterbücher so früh wie möglich durch, einschließlich Datentypen und Spaltenbeschreibungen."
       },
+      { "text": "Filtere so früh wie möglich." },
       { "text": "Formatiere den Code beispielsweise mit \"ruff\"." },
       {
         "text": "Implementiere git Pre-Commit-Tests, zum Beispiel git pre-commit hooks oder GitHub Checks."
@@ -382,13 +419,7 @@
       },
       { "text": "Prüfe auf \"  \" (doppelte Leerzeichen)." },
       {
-        "text": "Füge Text immer ohne Formatierungen in ein Word-Dokument ein, d.h. verwende die Einfügeoption \"Nur Text beibehalten (T)\". Kopiere und füge niemals Texte oder Objekte mit Formatierungen ein."
-      },
-      {
         "text": "Verwende das \"Oxford\"-Komma, zum Beispiel \"a, b, und c\", nicht \"a, b und c\"."
-      },
-      {
-        "text": "Verwende in Word ausschließlich Formatvorlagen aus der Registerkarte \"Startseite\"/\"Formatvorlagen\". Erstelle bei Bedarf benutzerdefinierte Formatvorlagen."
       },
       {
         "text": "Schreibe \"a/b\" bei einzelnen Wörtern. Schreibe \"a b / c d\" bei mehreren Wörtern."
@@ -396,7 +427,19 @@
       {
         "text": "Schreibe Währungsbeträge im Text als \"EURx Millionen\"."
       },
-      { "text": "Schreibe Datumsangaben im Text als \"1. Januar 2026\"." }
+      { "text": "Schreibe Datumsangaben im Text als \"1. Januar 2026\"." },
+      {
+        "text": "Word: Füge Text immer ohne Formatierungen in ein Word-Dokument ein, d.h. verwende die Einfügeoption <strong>Nur Text beibehalten (T)</strong>. Kopiere und füge niemals Texte oder Objekte mit Formatierungen ein."
+      },
+      {
+        "text": "Word: Text einfügen: Durch die Verwendung von STRG + C (Kopieren) und STRG + V (Einfügen) aus einem anderen Dokument werden auch dessen Formatierungen übernommen. Dadurch können zusätzliche, unerwünschte Formatierungen entstehen, die sich auf bestehende Formatierungen auswirken können. Verwende daher immer die Funktion Inhalte einfügen (unformatiert)."
+      },
+      {
+        "text": "Word: Tabelle einfügen: Wenn eine Tabelle aus einem anderen Dokument kopiert wird, werden die mit dieser Tabelle verknüpften Formatvorlagen in das neue Dokument übernommen. Entferne daher im ursprünglichen Dokument vor dem Kopieren die Tabellenformatvorlage über <strong>Tabellenentwurf</strong> &rarr; <strong>Tabellenformatvorlagen</strong> &rarr; <strong>Löschen</strong>. Füge anschließend die Tabelle in das neue Dokument ein. Wähle nach dem Einfügen die Tabellenformatvorlage aus, die auf die Tabelle im neuen Dokument angewendet werden soll."
+      },
+      {
+        "text": "Word: Verwende in Word ausschließlich Formatvorlagen aus der Registerkarte <strong>Startseite</strong> &rarr; <strong>Formatvorlagen</strong>. Erstelle bei Bedarf benutzerdefinierte Formatvorlagen."
+      }
     ]
   },
   "coding_standards_spelling_title": "Rechtschreibung",
