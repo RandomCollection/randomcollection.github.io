@@ -55,8 +55,8 @@
   "economics_footnote_1": "<sup>1</sup> Eine Sache ist nur so viel wert, wie jemand anderes dafür zu zahlen bereit ist.",
   "coding_git_title": "Git",
   "coding_git_text": "<strong>Git</strong> ist eine Software. Genauer gesagt ist Git ein quelloffenes, verteiltes Versionskontrollsystem. Im Gegensatz dazu ist <strong>GitHub</strong> ein Dienst. Genauer gesagt ist GitHub eine zentralisierte Plattform zum Hosten von Quellcode für die Zusammenarbeit an Git-Repositorys.",
-  "coding_git_code_title": "Befehle",
-  "coding_git_code": {
+  "coding_git_command_title": "Befehle",
+  "coding_git_command_list": {
     "items": [
       {
         "text": "<code class='language-git'>git add &lt;file&gt;</code>: &lt;file&gt; in den Bereitstellungsbereich aufnehmen, benutze '.' für alle Dateien im aktuellen Verzeichnis"
@@ -153,9 +153,68 @@
       }
     ]
   },
-  "coding_git_github_title": ".github",
-  "coding_git_github_text": "Der Ordner <strong>.github</strong> wird verwendet, um GitHub-bezogene Dateien und Inhalte darin abzulegen. Zum Beispiel:",
+  "coding_git_github_title": "GitHub Arbeitsablauf",
+  "coding_git_github_text": "Es ist wichtig, einen Continuous Integration (CI) Ansatz zu verfolgen, d.h. Codeänderungen regelmäßig zu committen, zu prüfen, zu genehmigen und zu mergen. Bitte nicht monatelang isoliert auf nicht überwachten Zweigen arbeiten.",
   "coding_git_github_list": {
+    "items": [
+      {
+        "text": "<strong>Vorbereitung:</strong> Starte mit der neuesten Remote-Version des Codes (<code class='language-git'>git switch main</code>, <code class='language-git'>git fetch -p</code> und <code class='language-git'>git pull</code>)."
+      },
+      {
+        "text": "<strong>Issue:</strong> Erstelle ein Issue und beschreibe und motiviere das Ziel."
+      },
+      {
+        "text": "<strong>Zweig:</strong> Erstelle einen entsprechenden Zweig (<code class='language-git'>git switch -c &lt;branch&gt;</code>, <code class='language-git'>git checkout -b &lt;branch&gt;</code> oder über die GitHub-Schaltfläche)."
+      },
+      {
+        "text": "<strong>Committen und Pushen:</strong> Setze das Ziel durch fokussierte Commits um und pushe die Änderungen, damit sie sichtbar werden. Verwende imperative Commit-Nachrichten, z.B. 'Add user login', nicht 'Added' oder 'Adds'. Pushe keine Daten oder vertrauliche Informationen."
+      },
+      {
+        "text": "<strong>Pull Request (PR):</strong> Erstelle einen PR als Entwurf, um den Review- und Merge-Prozess vorzubereiten. Stelle sicher, dass das richtige Issue verknüpft und der PR ausreichend begründet und beschrieben ist. Merge die neueste Remote-Version in den Zweig, um sicherzustellen, dass dieser auf dem aktuellen Stand ist (<code class='language-git'>git fetch origin</code>, um die neuesten Änderungen aus dem Remote-Repository abzurufen und anschließend <code class='language-git'>git merge origin/main</code>) und löse alle Konflikte."
+      },
+      {
+        "text": "<strong>Prüfungen:</strong> Führe automatische Prüfungen aus, um sicherzustellen, dass alles wie erwartet funktioniert und bewährte Vorgehensweisen eingehalten werden."
+      },
+      {
+        "text": "<strong>Review:</strong> Prüfe die Änderungen gegebenenfalls iterativ und hole die Genehmigung einer Kollegin oder eines Kollegen ein."
+      },
+      {
+        "text": "<strong> Merge:</strong> Merge den PR in main, schließe das Issue und lösche den Zweig (<code class='language-git'>git branch -d &lt;branch&gt;</code>, <code class='language-git'>git branch -D &lt;branch&gt;</code> oder über die GitHub-Schaltfläche direkt nach dem Merge des PR). Die Merge-Schaltfläche bietet drei Optionen: 'Merge commit' behält alle Commits bei und fügt einen Merge-Commit hinzu, 'Squash and merge' fasst die Commits des Zweiges zu einem einzigen Commit auf main zusammen und 'Rebase and merge' spielt jeden Commit auf main erneut ab ohne einen Merge-Commit hinzuzufügen. Durch Squashing entsteht die übersichtlichste Historie auf main, wobei die einzelnen Commits entfernt werden, weshalb diese Option wahrscheinlich bevorzugt werden sollte. Merge-Commits bewahren die vollständigen Details, führen jedoch zu einer unübersichtlicheren Historie."
+      },
+      {
+        "text": "<strong>Deployment:</strong> Erstelle mithilfe der semantischen Versionierung eine Release-Version, d.h. MAJOR.MINOR.PATCH, z.B. 1.6.2 wobei MAJOR eine Änderung bezeichnet, die die bestehende Nutzung beeinträchtigt, MINOR bezeichnet eine abwärtskompatible Änderung, die neue Funktionen hinzufügt und PATCH bezeichnet eine abwärtskompatible Fehlerbehebung."
+      }
+    ]
+  },
+  "coding_git_github_question_text": "Einige Fragen, die bei der Einrichtung eines Repositorys beantwortet werden sollten:",
+  "coding_git_github_question_list": {
+    "items": [
+      {
+        "text": "Wie lautet die Namenskonvention für Zweige?"
+      },
+      {
+        "text": "Müssen Commit-Nachrichten einen Ticket- oder Issue-Verweis enthalten?"
+      },
+      {
+        "text": "Wer darf, falls überhaupt jemand, direkt auf main pushen?"
+      },
+      {
+        "text": "Müssen alle Änderungen vor dem Mergen über einen PR eingereicht werden?"
+      },
+      {
+        "text": "Wie viele Freigaben sind erforderlich, bevor ein PR gemergt werden darf?"
+      },
+      {
+        "text": "Welche Merge-Strategie soll verwendet werden: Merge-Commit, Squash-Merge oder Rebase Merge?"
+      },
+      {
+        "text": "Ist eine lineare Historie auf main erforderlich?"
+      }
+    ]
+  },
+  "coding_git_dotgithub_title": ".github",
+  "coding_git_dotgithub_text": "Der Ordner <strong>.github</strong> wird verwendet, um GitHub-bezogene Dateien und Inhalte darin abzulegen. Zum Beispiel:",
+  "coding_git_dotgithub_list": {
     "items": [
       {
         "text": "<strong>CODE_OF_CONDUCT.md:</strong> Legt die erwarteten Verhaltensweisen und Standards für Personen fest, die zum Projekt beitragen."

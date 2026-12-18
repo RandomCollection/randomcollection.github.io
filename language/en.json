@@ -55,8 +55,8 @@
   "statistics_monty_hall_quote_author": "Seneca",
   "coding_git_title": "Git",
   "coding_git_text": "<strong>Git</strong> is a software. In particular, Git is an open source, distributed version control system. In contrast, <strong>GitHub</strong> is a service. In particular, GitHub is a centralised source code hosting platform for collaborating on Git repositories.",
-  "coding_git_code_title": "Commands",
-  "coding_git_code": {
+  "coding_git_command_title": "Commands",
+  "coding_git_command_list": {
     "items": [
       {
         "text": "<code class='language-git'>git add &lt;file&gt;</code>: add &lt;file&gt; to the staging area, use '.' for all files in the current directory"
@@ -153,9 +153,68 @@
       }
     ]
   },
-  "coding_git_github_title": ".github",
-  "coding_git_github_text": "The <strong>.github</strong> folder is used to place GitHub related things inside it. For example:",
+  "coding_git_github_title": "GitHub Workflow",
+  "coding_git_github_text": "It is important to follow a Continuous Integration (CI) approach, i.e. commit, review, approve, and merge code changes frequently. Do not work on unsupervised branches for months in isolation.",
   "coding_git_github_list": {
+    "items": [
+      {
+        "text": "<strong>Preparation:</strong> Start from the latest remote codebase (<code class='language-git'>git switch main</code>, <code class='language-git'>git fetch -p</code>, and <code class='language-git'>git pull</code>)."
+      },
+      {
+        "text": "<strong>Issue:</strong> Open an Issue and describe the objective."
+      },
+      {
+        "text": "<strong>Branch:</strong> Create a corresponding branch (<code class='language-git'>git switch -c &lt;branch&gt;</code>, <code class='language-git'>git checkout -b &lt;branch&gt;</code>, or via GitHub button)."
+      },
+      {
+        "text": "<strong>Commit and Push:</strong> Implement the objective through focused commits and push the changes to make them visible. Use imperative commit messages, for example, 'Add user login', not 'Added' or 'Adds'. Do not push data or sensitive information."
+      },
+      {
+        "text": "<strong>Pull Request (PR):</strong> Create a draft PR to prepare for the review and merge process. Make sure that the correct Issue is linked and the PR is properly motivated and described. Merge the latest remote version to the branch to make sure that the branch is up to date (<code class='language-git'>git fetch origin</code> to get the latest remote changes and then <code class='language-git'>git merge origin/main</code>) and resolve any conflicts."
+      },
+      {
+        "text": "<strong>Checks:</strong> Run automated checks to ensure that everything works as expected and that best practices are followed."
+      },
+      {
+        "text": "<strong>Review:</strong> Review the changes, potentially iteratively, and obtain approval from a peer."
+      },
+      {
+        "text": "<strong>Merge:</strong> Merge the PR into main, close the Issue, and delete the branch (<code class='language-git'>git branch -d &lt;branch&gt;</code> or <code class='language-git'>git branch -D &lt;branch&gt;</code> or via GitHub button just after PR merge). The merge button provides three options: 'Merge commit' keeps every commit and adds a merge commit, 'Squash and merge' combines the branch's commits into a single commit on main, and 'Rebase and merge' replays each commit onto main without adding a merge commit. Squashinig produces the cleanest main history and removes the individual commits and is therefore likely to be the preferred option. Merge commits retain the full detail but create a busier history."
+      },
+      {
+        "text": "<strong>Deploy:</strong> Create a release version using semantic versioning, i.e. MAJOR.MINOR.PATCH, for example, 1.6.2. where MAJOR indicates a change that breaks existing usage, MINOR indicates a backwards-compatible change that adds new functionality, and PATCH indicates a backwards-compatible bug fix."
+      }
+    ]
+  },
+  "coding_git_github_question_text": "Some questions that should be answered while setting-up a repository:",
+  "coding_git_github_question_list": {
+    "items": [
+      {
+        "text": "What is the branch naming convention?"
+      },
+      {
+        "text": "Must commit messages include a ticket or Issue reference?"
+      },
+      {
+        "text": "Who, if anyone, may push directly to main?"
+      },
+      {
+        "text": "Must all changes be submitted through a PR before being merged?"
+      },
+      {
+        "text": "How many approvals are required before a PR can be merged?"
+      },
+      {
+        "text": "Which merge strategy should be used: merge commit, squash merge, or rebase merge?"
+      },
+      {
+        "text": "Is a linear history required on main?"
+      }
+    ]
+  },
+  "coding_git_dotgithub_title": ".github",
+  "coding_git_dotgithub_text": "The <strong>.github</strong> folder is used to place GitHub related things inside it. For example:",
+  "coding_git_dotgithub_list": {
     "items": [
       {
         "text": "<strong>CODE_OF_CONDUCT.md:</strong> Defines expected behaviour and standards for people contributing to the project."
