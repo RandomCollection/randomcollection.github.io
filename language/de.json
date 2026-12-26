@@ -11,13 +11,14 @@
   "nav_coding_git": "Git",
   "nav_coding_html": "HTML",
   "nav_coding_linux": "Linux",
+  "nav_coding_pyspark": "PySpark",
   "nav_coding_python": "Python",
   "nav_coding_sas": "SAS",
   "nav_coding_sql": "SQL",
   "nav_coding_standards": "Standards",
   "nav_coding_vs_code": "VS Code",
   "nav_resource": "Ressourcen",
-  "footer": "&copy; 2022-2026. Alle Rechte vorbehalten.<br/>Erstellt mit <span class='heart'>♥</span> von <a href='mailto:violine.clef@gmail.com'>RandomCollection</a>",
+  "footer": "&copy; 2022-2027. Alle Rechte vorbehalten.<br/>Erstellt mit <span class='heart'>♥</span> von <a href='mailto:violine.clef@gmail.com'>RandomCollection</a>",
   "index_title": "Startseite",
   "index_randomcollection_title": "RandomCollection",
   "index_randomcollection_text": "<strong>RandomCollection</strong> bietet kuratierte Artikel zu den Themen Wirtschaft, Finanzen, Statistik und Programmierung.",
@@ -250,7 +251,7 @@
         "text": "<code class='language-powershell'>ARROW UP/DOWN</code>: navigiere zu vorherigem/nachfolgendem Befehl"
       },
       {
-        "text": "<code class='language-powershell'>cal 2026</code>: zeige Kalendar für 2026"
+        "text": "<code class='language-powershell'>cal 2027</code>: zeige Kalendar für 2027"
       },
       {
         "text": "<code class='language-powershell'>cd &lt;directory&gt;</code>: wechsle in das aktuelle Verzeichnis &lt;directory&gt;"
@@ -316,6 +317,51 @@
   },
   "coding_linux_bash_title": ".bashrc",
   "coding_linux_bash_text": "Eine <strong>.bashrc</strong>-Datei kann verwendet werden, um das Erscheinungsbild und Verhalten eines Terminals anzupassen. Erstelle die Datei in dem Verzeichnis, das durch den Befehl <code class='language-powershell'>echo $HOME</code> ausgegeben wird. Dieses Beispiel bezieht sich speziell auf <strong>Git Bash</strong>. Siehe auch <a href='https://ohmyposh.dev/' target='_blank' rel='noopener noreferrer'>Oh My Posh</a>.",
+  "coding_pyspark_title": "PySpark",
+  "coding_pyspark_text": "<strong>Apache Spark</strong> ist ein verteiltes Verarbeitungssystem, das zur Durchführung von Big-Data- und Machine-Learning-Aufgaben an großen Datensätzen eingesetzt wird. <strong>PySpark</strong> ist die Python-API für Apache Spark. Sie ermöglicht die Echtzeit-Verarbeitung großer Datenmengen in einer verteilten Umgebung unter Verwendung von Python. Was die Ausführung betrifft, erstellt Spark einen logischen Plan, optimiert diesen und führt ihn über die Worker hinweg aus. Um schnellen PySpark-Code zu schreiben, ist es wichtig, den Datentransfer über das Netzwerk zu reduzieren, Shuffles zu minimieren und zu steuern, wie viel Arbeit Spark wiederholt ausführt. PySpark ist \"lazy\", d.h. die Ausführung beginnt erst, wenn eine Aktion aufgerufen wird, zum Beispiel <code class='language-python'>.show()</code>, <code class='language-python'>.count()</code> oder <code class='language-python'>.write.parquet()</code>. Weitere Informationen unter <a href='https://spark.apache.org/docs/latest/sql-performance-tuning.html' target='_blank' rel='noopener noreferrer'>Performance Tuning</a>.",
+  "coding_pyspark_list": {
+    "items": [
+      {
+        "text": "<strong>Adaptive Query Execution (AQE):</strong> Automatische Optimierung zur Laufzeit. Diese Funktion ist in der Regel standardmäßig für Spark 3+ aktiviert. Beispiel: <code class='language-python'>spark.conf.set(\"spark.sql.adaptive.enabled\", \"true\")</code>, <code class='language-python'>spark.conf.set(\"spark.sql.adaptive.coalescePartitions.enabled\", \"true\")</code> sowie <code class='language-python'>spark.conf.set(\"spark.sql.adaptive.skewJoin.enabled\", \"true\")</code>."
+      },
+      {
+        "text": "<strong>Vermeide benutzerdefinierte Python-Funktionen (UDFs):</strong> Vermeide Python-UDFs und bevorzuge integrierte Funktionen oder pandas-UDFs."
+      },
+      {
+        "text": "<strong>Vermeide unnötige Aktionen:</strong> Vermeide unnötige Aktionen, zum Beispiel <code class='language-python'>.orderBy()</code>, <code class='language-python'>.sort()</code>, <code class='language-python'>.collect()</code> oder <code class='language-python'>.toPandas()</code>."
+      },
+      {
+        "text": "<strong>Broadcast:</strong> Durch das Broadcasting werden Shuffles bei Joins verhindert, falls eine der Tabellen im Join groß ist, während die andere Tabelle klein ist, indem die kleine Tabelle an jeden Executor repliziert wird. Üblicherweise wird die rechte Seite des Joins gesendet, d.h. die rechte Seite ist die kleine Tabelle. Spark kann automatisch übertragen (auto-broadcast), siehe <code class='language-python'>spark.sql.autoBroadcastJoinThreshold</code>. Beispiel: <code class='language-python'>large.join(other=F.broadcast(small), on=\"ID\")</code>."
+      },
+      {
+        "text": "<strong>Cache/Persist:</strong> Speichert die Daten im Arbeitsspeicher/auf der Festplatte der Executor-Knoten zur Wiederverwendung und vermeidet so eine erneute Berechnung. Da das Zwischenspeichern und Persistieren verzögert erfolgt, ist eine Aktion, zum Beispiel <code class='language-python'>df.count()</code>, erforderlich, um den Vorgang tatsächlich auszulösen. <code class='language-python'>.cache()</code> entspricht <code class='language-python'>.persist()</code>, verfügt jedoch über eine Standard-Speicherstufe. Beispiel: <code class='language-python'>df.cache()</code> und <code class='language-python'>df.count()</code> (zur Materialisierung) oder <code class='language-python'>df.persist (StorageLevel.MEMORY_AND_DISK)</code> und <code class='language-python'>df.count()</code> (zur Materialisierung) mit <code class='language-python'>df.unpersist()</code>."
+      },
+      {
+        "text": "<strong>Checkpoint:</strong> Speichert die Daten in einem zuverlässigen Speicher, und zukünftige Aktionen beginnen an diesem Checkpoint, anstatt alles vorgelagerte neu zu berechnen, d.h. die Datenherkunft wird gekürzt. Das Checkpoint-Verzeichnis muss über <code class='language-python'>spark.sparkContext.setCheckpointDir()</code> festgelegt werden. Das Setzen von Checkpoints ist nützlich bei wiederholten Neuberechnungen, einer langen Datenherkunft oder wenn ein stabiler \"Haltepunkt\" zwischen den Stufen einer Pipeline benötigt wird.  Beispiel: <code class='language-python'>df.checkpoint(eager=True)</code>."
+      },
+      {
+        "text": "<strong>Coalesce:</strong> Reduziert Partitionen ohne vollständiges Shuffling. Kann verwendet werden, wenn zu viele kleine Dateien vorhanden sind, nach einer umfangreichen Filterung oder vor dem Schreiben der Ausgabe, um die Anzahl der Dateien zu reduzieren. Beispiel: <code class='language-python'>df.coalesce(numPartitions)</code>."
+      },
+      {
+        "text": "<strong>Datenformat:</strong> Verwende spaltenorientierte Datenformate, zum Beispiel Parquet oder ORC, nicht CSV oder JSON. Spaltenorientierte Datenformate ermöglichen schnelleres Lesen und Schreiben."
+      },
+      {
+        "text": "<strong>Explain:</strong> Gibt die logischen und physischen Ausführungspläne zu Debugging-Zwecken auf der Konsole aus. Kann verwendet werden, um den Plan zu überprüfen und Shuffles, Skews und langsame Phasen zu finden. Beispiel: <code class='language-python'>df.explain(extended=None, mode=None)</code>."
+      },
+      {
+        "text": "<strong>Filter:</strong> Filter so früh wie möglich. Beispiel: <code class='language-python'>df.filter(F.col(\"YEAR\") == 2027)</code>."
+      },
+      {
+        "text": "<strong>Verknüpfungsschlüssel:</strong> Berechne Verknüpfungsschlüssel im Voraus und führe keine Verknüpfungen anhand von Ausdrücken durch. Beispiel: <code class='language-python'>df = df.withColumn(\"MAIL\", F.lower(\"MAIL\"))</code> und <code class='language-python'>.join(other=df, on=\"MAIL\")</code> statt <code class='language-python'>.join(other=df, on=F.lower(\"MAIL\"))</code>."
+      },
+      {
+        "text": "<strong>Partition:</strong> Ein Shuffle findet statt, wenn Spark Daten über den Cluster neu partitionieren muss, beispielsweise bei der Verwendung von <code class='language-python'>.groupBy()</code>, <code class='language-python'>.distinct()</code>, <code class='language-python'>.dropDuplicates()</code>, <code class='language-python'>.orderBy()</code> oder <code class='language-python'>.sort()</code> verwendet werden, aber auch bei Joins, die auf nicht partitionierten Schlüsseln basieren. Eine explizite Neupartitionierung kann sinnvoll sein, um eine bestimmte Partition zu vergrößern oder neu auszubalancieren, beispielsweise bei geringer Parallelität. Sie ist vor Joins oder zur Korrektur von schiefverteilten Daten am nützlichsten. Daher sollte sie nicht verwendet werden, wenn die Spalte, auf der die Partition basiert, schiefverteilt ist, beispielsweise eine Länderspalte, die zu 90 % den Wert \"USA\" enthält, während die restlichen 10 % alle anderen Länder umfassen. Ebenso sollten Partitionen mit hoher Kardinalität vermieden werden, zum Beispiel <code class='language-python'>.partitionBy(\"ID\")</code>, wobei \"ID\" eine eindeutige Zeilen-ID ist. Beispiel: <code class='language-python'>df.repartition(numPartitions, *cols)</code>."
+      },
+      {
+        "text": "<strong>Auswählen:</strong> Wähle nur die benötigten Spalten aus. Beispiel: <code class='language-python'>df.select(\"A\", \"B\", \"C\")</code>."
+      }
+    ]
+  },
   "coding_python_title": "Python Spickzettel",
   "coding_sas_title": "SAS",
   "coding_sas_text": "Das <strong>Statistical Analysis System (SAS)</strong> ist eine vom SAS Institute entwickelte Statistik-Software-Suite.",
@@ -478,15 +524,8 @@
       },
       { "text": "Prüfe auf \"  \" (doppelte Leerzeichen)." },
       {
-        "text": "Verwende das \"Oxford\"-Komma, zum Beispiel \"a, b, und c\", nicht \"a, b und c\"."
+        "text": "Aufzählung: Mit Aufzählungszeichen formatierte Listen sollten mit einem Großbuchstaben beginnen und am Ende keinen Punkt enthalten. Jeder Aufzählungspunkt sollte einen einzelnen Gedanken enthalten. Wenn zwei oder mehr Sätze unvermeidbar sind, setze einen Punkt, um die Sätze voneinander zu trennen, jedoch keinen Punkt am Ende. Eine Liste, die einen zusammenhängenden Gedanken darstellt, sollte jedoch jeden Punkt mit einem Kleinbuchstaben beginnen und jeden Zwischenpunkt mit einem Semikolon sowie einem Punkt am Ende abschließen, d.h. \"; ; ; und .\"."
       },
-      {
-        "text": "Schreibe \"a/b\" bei einzelnen Wörtern. Schreibe \"a b / c d\" bei mehreren Wörtern."
-      },
-      {
-        "text": "Schreibe Währungsbeträge im Text als \"EURx Millionen\"."
-      },
-      { "text": "Schreibe Datumsangaben im Text als \"1. Januar 2026\"." },
       {
         "text": "Word: Füge Text immer ohne Formatierungen in ein Word-Dokument ein, d.h. verwende die Einfügeoption <strong>Nur Text beibehalten (T)</strong>. Kopiere und füge niemals Texte oder Objekte mit Formatierungen ein."
       },
@@ -511,7 +550,7 @@
         "text": "\"customer\" nicht \"borrower\", \"client\", \"counterparty\", \"debtor\", oder \"obligor\"."
       },
       { "text": "\"data set\" nicht \"dataset\"." },
-      { "text": "\"does nicht\" nicht \"doesn't\"." },
+      { "text": "\"does not\" nicht \"doesn't\"." },
       { "text": "\"in-scope\" nicht \"in scope\"." },
       { "text": "\"life cycle\" nicht \"life-cycle\"." },
       { "text": "\"out-of-scope\" nicht \"out of scope\"." },
@@ -523,6 +562,33 @@
       },
       {
         "text": "Achte auf Wörter wie \"general\", \"roughly\", \"most\", \"primarily\", \"by and large\", \"circa\", oder \"approximately\" und formuliere präziser."
+      },
+      {
+        "text": "\"data\" sollte als Substantiv im Singular verwendet werden, zum Beispiel \"the data is valid\" nicht \"the data are valid\"."
+      },
+      {
+        "text": "Keine Zusammenziehung, zum Beispiel \"does not\" nicht \"doesn't\"."
+      },
+      {
+        "text": "Verwende die aktive Form nicht die passive Form."
+      },
+      {
+        "text": "Verwende das \"Oxford\"-Komma, zum Beispiel \"a, b, und c\", nicht \"a, b und c\"."
+      },
+      {
+        "text": "Schreibe \"a/b\" bei einzelnen Wörtern. Schreibe \"a b / c d\" bei mehreren Wörtern."
+      },
+      {
+        "text": "Schreibe Währungsbeträge im Text als \"EURx Millionen\"."
+      },
+      {
+        "text": "Schreibe Datumsangaben im Text als \"1. Januar 2027\" und Quartalsangaben als \"27Q1\". Im Allgemeinen, schreibe \"2027-01-01\"."
+      },
+      {
+        "text": "Schreibe die Zahlen von null bis neun aus, dann 10, 11, 12 und so weiter."
+      },
+      {
+        "text": "Schreibe \"Prozent\" im Text und \"%\" in einer Tabelle."
       }
     ]
   },

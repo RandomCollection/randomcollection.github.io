@@ -49,4 +49,8 @@ document.querySelectorAll("code[data-src]").forEach(async (el) => {
 
   block.prepend(button);
   block.prepend(label);
+
+  document.addEventListener("languageLoaded", () => {
+    Prism.highlightAll();
+  });
 });

@@ -11,13 +11,14 @@
   "nav_coding_git": "Git",
   "nav_coding_html": "HTML",
   "nav_coding_linux": "Linux",
+  "nav_coding_pyspark": "PySpark",
   "nav_coding_python": "Python",
   "nav_coding_sas": "SAS",
   "nav_coding_sql": "SQL",
   "nav_coding_standards": "Standards",
   "nav_coding_vs_code": "VS Code",
   "nav_resource": "Resources",
-  "footer": "&copy; 2022-2026. All rights reserved.<br/>Made with <span class='heart'>♥</span> by <a href='mailto:violine.clef@gmail.com'>RandomCollection</a>",
+  "footer": "&copy; 2022-2027. All rights reserved.<br/>Made with <span class='heart'>♥</span> by <a href='mailto:violine.clef@gmail.com'>RandomCollection</a>",
   "index_title": "Home",
   "index_randomcollection_title": "RandomCollection",
   "index_randomcollection_text": "<strong>RandomCollection</strong> offers curated articles about economics, finance, statistics, and coding.",
@@ -250,7 +251,7 @@
         "text": "<code class='language-powershell'>ARROW UP/DOWN</code>: navigate to previous/following command"
       },
       {
-        "text": "<code class='language-powershell'>cal 2026</code>: show calendar for 2026"
+        "text": "<code class='language-powershell'>cal 2027</code>: show calendar for 2027"
       },
       {
         "text": "<code class='language-powershell'>cd &lt;directory&gt;</code>: change current directory to &lt;directory&gt;"
@@ -316,6 +317,51 @@
   },
   "coding_linux_bash_title": ".bashrc",
   "coding_linux_bash_text": "A <strong>.bashrc</strong> file can be used to adjust the way a terminal looks and behaves. Create the file in the directory that is returned by the command <code class='language-powershell'>echo $HOME</code>. This example is specific to the <strong>Git Bash</strong>. See also <a href='https://ohmyposh.dev/' target='_blank' rel='noopener noreferrer'>Oh My Posh</a>.",
+  "coding_pyspark_title": "PySpark",
+  "coding_pyspark_text": "<strong>Apache Spark</strong> is a distributed processing system used to perform big data and machine learning tasks on large datasets. <strong>PySpark</strong> is the Python API for Apache Spark. It enables real-time, large-scale data processing in a distributed environment using Python. In terms of execution, Spark builds a logical plan, optimises, and executes across workers. In order to write fast PySpark code, it is important to reduce data movement across the network, minimise shuffles, and control how much work Spark does repeatedly. PySpark is \"lazy\", i.e. execution only starts when an action is called, for example, <code class='language-python'>.show()</code>, <code class='language-python'>.count()</code>, or <code class='language-python'>.write.parquet()</code>. For more information, see <a href='https://spark.apache.org/docs/latest/sql-performance-tuning.html' target='_blank' rel='noopener noreferrer'>Performance Tuning</a>.",
+  "coding_pyspark_list": {
+    "items": [
+      {
+        "text": "<strong>Adaptive Query Execution (AQE):</strong> Auto-tune at runtime. This is usually enabled by default for Spark 3+. Example: <code class='language-python'>spark.conf.set(\"spark.sql.adaptive.enabled\", \"true\")</code>, <code class='language-python'>spark.conf.set(\"spark.sql.adaptive.coalescePartitions.enabled\", \"true\")</code>, and <code class='language-python'>spark.conf.set(\"spark.sql.adaptive.skewJoin.enabled\", \"true\")</code>."
+      },
+      {
+        "text": "<strong>Avoid Python User Defined Functions (UDFs):</strong> Avoid Python UDFs and prefer built-in functions or pandas UDFs."
+      },
+      {
+        "text": "<strong>Avoid Unnecessary Actions:</strong> Avoid unnecessary actions, for example, <code class='language-python'>.orderBy()</code>, <code class='language-python'>.sort()</code>, <code class='language-python'>.collect()</code>, or <code class='language-python'>.toPandas()</code>."
+      },
+      {
+        "text": "<strong>Broadcast:</strong> Broadcasting prevents shuffles in joins in case one of the tables in the join is large whereas the other table is small by replicating the small table to every executor. Conventionally, the right side of the join is broadcasted, i.e. the right side is the small table. Spark can auto-broadcast, see <code class='language-python'>spark.sql.autoBroadcastJoinThreshold</code>. Example: <code class='language-python'>large.join(other=F.broadcast(small), on=\"ID\")</code>."
+      },
+      {
+        "text": "<strong>Cache/Persist:</strong> Keeps the data in memory/disk on executors for reuse and hence avoids recomputation. Since caching and persisting is lazy, an action, for example, <code class='language-python'>df.count()</code> is needed to actually trigger the action. <code class='language-python'>.cache()</code> is equivalent to <code class='language-python'>.persist()</code>, it just comes with a default storage level. Example: <code class='language-python'>df.cache()</code> and <code class='language-python'>df.count()</code> (to materialise) or <code class='language-python'>df.persist(StorageLevel.MEMORY_AND_DISK)</code> and <code class='language-python'>df.count()</code> (to materialise) with <code class='language-python'>df.unpersist()</code>."
+      },
+      {
+        "text": "<strong>Checkpoint:</strong> Materialises the data to a reliable storage and future actions start from that checkpoint instead of recomputing everything upstream, i.e. the lineage is truncated. The checkpoint directory needs to be set via <code class='language-python'>spark.sparkContext.setCheckpointDir()</code>. Checkpointing is useful in case of repeated recomputations, a long lineage, or a stable \"breakpoint\" between stages in a pipeline is needed.  Example: <code class='language-python'>df.checkpoint(eager=True)</code>."
+      },
+      {
+        "text": "<strong>Coalesce:</strong> Reduces partitions without a full shuffle. Can be used when there are too many tiny files, after a big filtering, or before writing output to reduce the file count. Example: <code class='language-python'>df.coalesce(numPartitions)</code>."
+      },
+      {
+        "text": "<strong>Data Format:</strong> Use columnar data formats, for example, Parquet or ORC not CSV or JSON. Columnar data formats provide faster reads and writes."
+      },
+      {
+        "text": "<strong>Explain:</strong> Prints the logical and physical plans to the console for debugging purposes. Can be used to inspect the plan, find shuffles, skews, and slow stages. Example: <code class='language-python'>df.explain(extended=None, mode=None)</code>."
+      },
+      {
+        "text": "<strong>Filter:</strong> Filter as early as possible. Example: <code class='language-python'>df.filter(F.col(\"YEAR\") == 2027)</code>."
+      },
+      {
+        "text": "<strong>Join Keys:</strong> Precompute join keys and do not join on expressions. Example: <code class='language-python'>df = df.withColumn(\"MAIL\", F.lower(\"MAIL\"))</code> and <code class='language-python'>.join(other=df, on=\"MAIL\")</code> not <code class='language-python'>.join(other=df, on=F.lower(\"MAIL\"))</code>."
+      },
+      {
+        "text": "<strong>Partition:</strong> A shuffle happens when Spark must repartition data across the cluster, for example, when using <code class='language-python'>.groupBy()</code>, <code class='language-python'>.distinct()</code>, <code class='language-python'>.dropDuplicates()</code>, <code class='language-python'>.orderBy()</code>, or <code class='language-python'>.sort()</code>, but also joins are based on non-partitioned keys. An explicit repartition can make sense to increase or re-balance a given partition, for example, in case of low parallelism. It is most useful before joins or to fix skewed data. Hence, it should not be used when the column on which the partition is based is skewed, for example, a country column containing 90% of values \"USA\" while the residual 10% contain all the remaining countries. Equally, high-cardinality partitions should be avoided, for example, <code class='language-python'>.partitionBy(\"ID\")</code> where \"ID\" is a distinct row ID. Example: <code class='language-python'>df.repartition(numPartitions, *cols)</code>."
+      },
+      {
+        "text": "<strong>Select:</strong> Select only needed columns. Example: <code class='language-python'>df.select(\"A\", \"B\", \"C\")</code>."
+      }
+    ]
+  },
   "coding_python_title": "Python Cheatsheet",
   "coding_sas_title": "SAS",
   "coding_sas_text": "The <strong>Statistical Analysis System (SAS)</strong> is a statistical software suite developed by the SAS Institute.",
@@ -472,13 +518,8 @@
       },
       { "text": "Check for \"  \" (double spaces)." },
       {
-        "text": "Use \"Oxford\" comma, for example, \"a, b, and c\" not \"a, b and c\"."
+        "text": "List: Lists formatted with bullets should begin with a capital letter and have no full stop at the end. Each bullet should contain a single thought. Where two or more sentences are unavoidable, use a full stop to break up the sentences, but no full stop at the end. However, a list that represents a continuous thought should start each item with a lower case letter and finish each intermediate point with a semicolon and a full stop at the end, i.e. \"; ; ;  and .\"."
       },
-      {
-        "text": "Write \"a/b\" in case of single words. Write \"a b / c d\" in case of multiple words."
-      },
-      { "text": "Write currency values in text as \"EURx million\"." },
-      { "text": "Write dates in text as \"1 January 2026\"." },
       {
         "text": "Word: Paste always without any styles of formatting to a Word dcoument, i.e. use paste option <strong>Keep Text Only (T)</strong>. Never copy and paste texts or objects with styles."
       },
@@ -503,7 +544,6 @@
         "text": "\"customer\" not \"borrower\", \"client\", \"counterparty\", \"debtor\", or \"obligor\"."
       },
       { "text": "\"data set\" not \"dataset\"." },
-      { "text": "\"does not\" not \"doesn't\"." },
       { "text": "\"in-scope\" not \"in scope\"." },
       { "text": "\"life cycle\" not \"life-cycle\"." },
       { "text": "\"out-of-scope\" not \"out of scope\"." },
@@ -515,6 +555,31 @@
       },
       {
         "text": "Check for words like \"general\", \"roughly\", \"most\", \"primarily\", \"by and large\", \"circa\", or \"approximately\" and change to more precise wording."
+      },
+      {
+        "text": "\"data\" should be used as a singular mass noun, i.e. \"the data is valid\" not \"the data are valid\"."
+      },
+      {
+        "text": "No contractions, for example, \"does not\" not \"doesn't\"."
+      },
+      {
+        "text": "Use active not passive."
+      },
+      {
+        "text": "Use \"Oxford\" comma, for example, \"a, b, and c\" not \"a, b and c\"."
+      },
+      {
+        "text": "Write \"a/b\" in case of single words. Write \"a b / c d\" in case of multiple words."
+      },
+      { "text": "Write currency values in text as \"EURx million\"." },
+      {
+        "text": "Write dates in text as \"1 January 2027\" and quarters as \"27Q1\". In general, write \"2027-01-01\"."
+      },
+      {
+        "text": "Write out numbers from zero to nine, then 10, 11, 12 and so on."
+      },
+      {
+        "text": "Write \"Per Cent\" in text and \"%\" in table."
       }
     ]
   },
